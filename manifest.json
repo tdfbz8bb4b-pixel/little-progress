@@ -1,0 +1,9 @@
+
+{
+  "name": "Little Progress",
+  "short_name": "Progress",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#17151f",
+  "theme_color": "#17151f"
+}

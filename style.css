@@ -1,0 +1,157 @@
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #17151f;
+  color: #eeeaf5;
+  font-family: monospace;
+  padding: 28px 18px;
+}
+
+.app {
+  max-width: 520px;
+  margin: auto;
+}
+
+header { margin: 30px 0 38px; }
+
+.eyebrow, .section-heading, footer {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #9991aa;
+}
+
+h1 {
+  font-size: 35px;
+  margin: 15px 0 8px;
+}
+
+h1 span { color: #b49ae9; }
+
+header p {
+  color: #a49bad;
+  font-size: 12px;
+}
+
+.add-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 38px;
+}
+
+input:not([type="color"]) {
+  background: #24212f;
+  border: 1px solid #393346;
+  color: white;
+  padding: 16px;
+  font: inherit;
+  border-radius: 7px;
+  outline: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+#addBtn {
+  padding: 15px;
+  border: 0;
+  border-radius: 6px;
+  background: #b49ae9;
+  color: #17151f;
+  font-weight: bold;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.task {
+  background: #211e2b;
+  border: 1px solid #383245;
+  padding: 17px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+
+.task-top, .task-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.task-name {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.percent {
+  font-size: 12px;
+  color: #c9b5f3;
+  white-space: nowrap;
+}
+
+.pixel-bar {
+  display: flex;
+  gap: 3px;
+  margin: 18px 0;
+}
+
+.pixel {
+  height: 15px;
+  flex: 1;
+  background: #393444;
+  min-width: 0;
+}
+
+.pixel.filled { background: var(--task-color); }
+
+.task-bottom button {
+  background: #393147;
+  color: white;
+  border: 0;
+  padding: 9px 13px;
+  border-radius: 4px;
+}
+
+.task-bottom .plus {
+  background: var(--task-color);
+  color: #17151f;
+  font-weight: bold;
+}
+
+input[type="color"] {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.delete {
+  color: #e69a9a !important;
+}
+
+footer {
+  text-align: center;
+  margin: 55px 0 20px;
+}
+
+.empty {
+  color: #9991aa;
+  font-size: 12px;
+  text-align: center;
+  padding: 35px 10px;
+}
