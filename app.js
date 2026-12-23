@@ -25,11 +25,11 @@ function render() {
         <span class="task-name">${escapeHTML(task.name)}</span>
         <span class="percent">${task.progress}/100</span>
       </div>
+
       <div class="pixel-bar">
-        ${Array.from({length: 100}, (_, n) =>
-          `<div class="pixel ${n < task.progress ? "filled" : ""}"></div>`
-        ).join("")}
+        <div class="pixel-fill" style="width: ${task.progress}%"></div>
       </div>
+
       <div class="task-bottom">
         <div class="controls">
           <button data-action="minus" data-i="${i}">−1</button>
@@ -49,8 +49,11 @@ function render() {
 
 function escapeHTML(value) {
   return value.replace(/[&<>"']/g, c => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;",
-    '"': "&quot;", "'": "&#39;"
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
   })[c]);
 }
 
@@ -71,7 +74,9 @@ document.getElementById("addBtn").addEventListener("click", () => {
 });
 
 document.getElementById("taskName").addEventListener("keydown", e => {
-  if (e.key === "Enter") document.getElementById("addBtn").click();
+  if (e.key === "Enter") {
+    document.getElementById("addBtn").click();
+  }
 });
 
 container.addEventListener("click", e => {
@@ -83,12 +88,19 @@ container.addEventListener("click", e => {
 
   if (!tasks[i]) return;
 
-  if (action === "plus") tasks[i].progress = Math.min(100, tasks[i].progress + 1);
-  if (action === "minus") tasks[i].progress = Math.max(0, tasks[i].progress - 1);
+  if (action === "plus") {
+    tasks[i].progress = Math.min(100, tasks[i].progress + 1);
+  }
+
+  if (action === "minus") {
+    tasks[i].progress = Math.max(0, tasks[i].progress - 1);
+  }
 
   if (action === "edit") {
     const name = prompt("Rename your goal:", tasks[i].name);
-    if (name && name.trim()) tasks[i].name = name.trim();
+    if (name && name.trim()) {
+      tasks[i].name = name.trim();
+    }
   }
 
   if (action === "delete") {
