@@ -1,5 +1,5 @@
 
-const CACHE = "little-progress-v3";
+const CACHE = "little-progress-v2";
 
 const FILES = [
   "./",
