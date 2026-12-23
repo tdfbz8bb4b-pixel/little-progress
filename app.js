@@ -26,9 +26,15 @@ function render() {
         <span class="percent">${task.progress}/100</span>
       </div>
 
-      <div class="pixel-bar">
-        <div class="pixel-fill" style="width: ${task.progress}%"></div>
-      </div>
+    <div class="pixel-bar">
+  <div class="pixel-track">
+    <div class="pixel-fill" style="width: ${task.progress}%"></div>
+  </div>
+  <div class="pixel-track">
+    <div class="pixel-fill" style="width: ${task.progress}%"></div>
+  </div>
+  <div class="pixel-static-line"></div>
+</div>
 
       <div class="task-bottom">
         <div class="controls">
