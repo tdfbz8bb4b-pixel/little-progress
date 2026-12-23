@@ -1,39 +1,46 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <meta name="theme-color" content="#17151f">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="style.css">
-  <title>Little Progress</title>
-</head>
-<body>
-  <main class="app">
-    <header>
-      <div class="eyebrow">YOUR PERSONAL JOURNEY</div>
-      <h1>Little <span>Progress.</span></h1>
-      <p>Small steps, big changes.</p>
-    </header>
+const CACHE = "little-progress-v3";
 
-    <section class="add-section">
-      <input id="taskName" placeholder="What are you working towards?" maxlength="60">
-      <button id="addBtn">+ ADD GOAL</button>
-    </section>
+const FILES = [
+  "./",
+  "./index.html",
+  "./style.css",
+  "./app.js",
+  "./manifest.json"
+];
 
-    <div class="section-heading">
-      <span>YOUR GOALS</span>
-      <span id="total">0 GOALS</span>
-    </div>
+self.addEventListener("install", event => {
+  event.waitUntil(
+    caches.open(CACHE).then(cache => cache.addAll(FILES))
+  );
+  self.skipWaiting();
+});
 
-    <section id="tasks"></section>
+self.addEventListener("activate", event => {
+  event.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(
+        keys
+          .filter(key => key !== CACHE)
+          .map(key => caches.delete(key))
+      )
+    )
+  );
+  self.clients.claim();
+});
 
-    <footer>EVERY LITTLE STEP COUNTS ✦</footer>
-  </main>
+self.addEventListener("fetch", event => {
+  if (event.request.method !== "GET") return;
 
-  <script src="app.js"></script>
-</body>
-</html>
+  event.respondWith(
+    fetch(event.request)
+      .then(response => {
+        if (response.ok && new URL(event.request.url).origin === self.location.origin) {
+          const copy = response.clone();
+          caches.open(CACHE).then(cache => cache.put(event.request, copy));
+        }
+        return response;
+      })
+      .catch(() => caches.match(event.request))
+  );
+});
