@@ -5,8 +5,8 @@
 
 body {
   margin: 0;
-  background: #17151f;
-  color: #eeeaf5;
+  background: #000000; /*bg*/
+  color: #dcdbdd; /*little word*/
   font-family: monospace;
   padding: 28px 18px;
 }
@@ -24,8 +24,9 @@ header {
 .section-heading,
 footer {
   font-size: 10px;
-  letter-spacing: 2px;
-  color: #9991aa;
+  letter-spacing: 1px;
+  color: #e3dede; /*upper personal word*/
+  font-weight: bold;
 }
 
 h1 {
@@ -34,11 +35,11 @@ h1 {
 }
 
 h1 span {
-  color: #b49ae9;
+  color: #9f5c81; /*progress word*/
 }
 
 header p {
-  color: #a49bad;
+  color: #ffffff; /*small steps word*/
   font-size: 12px;
 }
 
@@ -50,9 +51,9 @@ header p {
 }
 
 input:not([type="color"]) {
-  background: #24212f;
-  border: 1px solid #393346;
-  color: white;
+  background: #814559; /*inner add bar*/
+  border: 1px solid #e1dada; /*outer bar line*/
+  color: rgb(0, 0, 0);
   padding: 16px;
   font: inherit;
   border-radius: 7px;
@@ -68,7 +69,7 @@ button {
   padding: 15px;
   border: 0;
   border-radius: 6px;
-  background: #b49ae9;
+  background: #ccbbc1;
   color: #17151f;
   font-weight: bold;
 }
@@ -80,8 +81,8 @@ button {
 }
 
 .task {
-  background: #211e2b;
-  border: 1px solid #383245;
+  background: #000000;
+  border: 1px solid #121115;
   padding: 17px;
   border-radius: 8px;
   margin-bottom: 14px;
@@ -102,54 +103,84 @@ button {
 
 .percent {
   font-size: 12px;
-  color: #c9b5f3;
+  color: #f5f5f5;
   white-space: nowrap;
 }
 
-/* Neon progress bar */
+/* Slow neon progress bar */
+
+/* Traveling neon shimmer */
 
 .pixel-bar {
   width: 100%;
-  height: 20px;
   margin: 22px 0;
-  padding: 4px;
-  background: #17151f;
-  border: 1px solid #594b70;
-  border-radius: 20px;
+  position: relative;
+  padding-bottom: 9px;
+}
+
+.pixel-track {
+  width: 100%;
+  height: 2px;
+  background: #302b30;
   overflow: hidden;
-  box-shadow:
-    inset 0 0 7px #09070f,
-    0 0 5px rgba(180, 154, 233, 0.2);
 }
 
-.pixel-fill {
-  display: block;
+.pixel-track > .pixel-fill {
   height: 100%;
-background: linear-gradient(
-  90deg,
-  var(--task-color),
-  #dedddf,
-  #ffffff,
-  #ffffffda,
-  var(--task-color)
-);
-  background-size: 250% 100%;
-  border-radius: 20px;
-  transition: width 0.3s ease;
-  animation: neon-shimmer 2.5s linear infinite;
-box-shadow:
-  0 0 3px var(--task-color),
-  0 0 6px color-mix(in srgb, var(--task-color), transparent 45%);
+  background: var(--task-color);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 8px var(--task-color);
+  transition: width 0.8s ease;
 }
 
-@keyframes neon-shimmer {
-  from {
-    background-position: 100% 0;
+.pixel-fill::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--task-color),
+    transparent
+  );
+  filter: brightness(2);
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
   }
-  to {
-    background-position: -150% 0;
+  100% {
+    left: 100%;
   }
 }
+
+.pixel-static-line {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: #bab6ba;
+}
+
+/* Fixed decorative line */
+
+.pixel-static-line {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: #bab6ba;
+}
+
+/* Task buttons */
 
 .task-bottom button {
   background: #393147;
