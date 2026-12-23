@@ -1,36 +1,39 @@
 
-const CACHE = "little-progress-v1";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" content="#17151f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <title>Little Progress</title>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="eyebrow">YOUR PERSONAL JOURNEY</div>
+      <h1>Little <span>Progress.</span></h1>
+      <p>Small steps, big changes.</p>
+    </header>
 
-const FILES = [
-  "./",
-  "./index.html",
-  "./style.css",
-  "./app.js",
-  "./manifest.json"
-];
+    <section class="add-section">
+      <input id="taskName" placeholder="What are you working towards?" maxlength="60">
+      <button id="addBtn">+ ADD GOAL</button>
+    </section>
 
-self.addEventListener("install", event => {
-  event.waitUntil(
-    caches.open(CACHE).then(cache => cache.addAll(FILES))
-  );
-  self.skipWaiting();
-});
+    <div class="section-heading">
+      <span>YOUR GOALS</span>
+      <span id="total">0 GOALS</span>
+    </div>
 
-self.addEventListener("activate", event => {
-  event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
-    )
-  );
-  self.clients.claim();
-});
+    <section id="tasks"></section>
 
-self.addEventListener("fetch", event => {
-  if (event.request.method !== "GET") return;
+    <footer>EVERY LITTLE STEP COUNTS ✦</footer>
+  </main>
 
-  event.respondWith(
-    caches.match(event.request).then(cached =>
-      cached || fetch(event.request)
-    )
-  );
-});
+  <script src="app.js"></script>
+</body>
+</html>
